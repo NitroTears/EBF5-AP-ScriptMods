@@ -807,7 +807,7 @@ package text.portuguese
          "description":"Uma bola laranja misteriosa que caiu do céu. Se todas forem coletadas, talvez algo aconteça."
       };
       
-      public static var headband:Object = {
+      public static var coolheadband:Object = {
          "name":"Bandana Maneira",
          "description":"Use isso para mostrar o quão sério você é sobre a vida."
       };

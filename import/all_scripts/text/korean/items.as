@@ -807,7 +807,7 @@ package text.korean
          "description":"하늘에서 떨어진 신비한 황색 구체입니다. 전부 모으면 무슨 일이 일어날지도 모릅니다."
       };
       
-      public static var headband:Object = {
+      public static var coolheadband:Object = {
          "name":"마초 머리띠",
          "description":"인생에 대한 열정을 과시하고 싶다면 둘러보세요."
       };

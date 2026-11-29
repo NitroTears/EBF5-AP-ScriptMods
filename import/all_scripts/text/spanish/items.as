@@ -807,7 +807,7 @@ package text.spanish
          "description":"Una misteriosa bola naranja que cayó del cielo. Si se reúnen todas, puede que suceda algo."
       };
       
-      public static var headband:Object = {
+      public static var coolheadband:Object = {
          "name":"Cinta Genial",
          "description":"Póntela para demostrar lo mucho que te tomas la vida en serio."
       };
