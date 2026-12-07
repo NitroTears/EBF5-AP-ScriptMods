@@ -335,11 +335,11 @@ package archipelago
                replacementCount = int(chestReplacements[chestId].count);
             }
 
+            // itemX is the item's position in the chest; data is laid out as [item, count, item, count, ...]
             var itemIndex:int = parseInt(chestId.split("-")[2].replace("item", ""));
-            
             Main.debugLogAP.print("Setting chest data");
-            chestData.data[itemIndex] = replacementItem;
-            chestData.data[itemIndex + 1] = replacementCount;
+            chestData.data[itemIndex * 2] = replacementItem;
+            chestData.data[itemIndex * 2 + 1] = replacementCount;
          }
       }
 
