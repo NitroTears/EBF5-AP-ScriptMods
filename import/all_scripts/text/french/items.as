@@ -807,7 +807,7 @@ package text.french
          "description":"Une étrange boule orange tombée du ciel. Si on les rassemble toutes, quelque chose pourrait arriver."
       };
       
-      public static var headband:Object = {
+      public static var coolheadband:Object = {
          "name":"Bandeau stylé",
          "description":"Portez ça pour montrer au monde à quel point vous prenez votre vie au sérieux."
       };

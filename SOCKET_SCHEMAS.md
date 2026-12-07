@@ -73,11 +73,11 @@ For remote items, use the `name` and `player` fields to specify the item by the 
 {
    "type": "chest_data",
    "chest_replacements": {
-      "152-0-0": {
+      "map152-chest0-item0": {
          "sid": "coffee",
          "count": 5
       },
-      "26-1-1": {
+      "map26-chest1-item1": {
          "name": "Double Jump",
          "player": "Mario"
       },
@@ -116,8 +116,8 @@ Sent by the game to the server whenever the player collects items to let the AP 
 {
    "type": "collected_items",
    "items": [
-      "152-0-0",
-      "26-1-1",
+      "map152-chest0-item0",
+      "map26-chest1-item1",
       ...
    ]
 }

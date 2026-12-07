@@ -807,7 +807,7 @@ package text.chineseSimplified
          "description":"从天而降的橙色神秘球体。据说集齐了会有好事发生。"
       };
       
-      public static var headband:Object = {
+      public static var coolheadband:Object = {
          "name":"酷酷的头带",
          "description":"戴上它能表达你对待生命有多么严肃。"
       };

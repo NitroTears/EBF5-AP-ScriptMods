@@ -807,7 +807,7 @@ package text.english
          "description":"A mysterious orange ball that fell from the sky. If all of these are collected, something may happen."
       };
       
-      public static var headband:Object = {
+      public static var coolheadband:Object = {
          "name":"Cool Headband",
          "description":"Wear this to show off how serious you are about life."
       };

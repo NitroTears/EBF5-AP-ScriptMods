@@ -67,11 +67,11 @@ package archipelago
          };
 
       /**
-       * Note: Currently only replaces key items, equipment, and skills.
-       * If item SIDs
+       * Note: Currently only replaces key items, equipment, and skills in chests.
+       * location_id Format: mapXXX-chestX-itemX
        * Format:
        * {
-       *    "<chest_id>": {
+       *    "<location_id>": {
        *      "sid": "<local_sid OR ap_sid>",
        *      "count": "<OPTIONAL number_of_items>",
        *      "name": "<OPTIONAL display name for AP items>",
@@ -82,7 +82,7 @@ package archipelago
        */
       private var chestReplacements:Object = {};
 
-      // Map of chestId to Item
+      // Map of location_id to Item
       private var chestAPItems:Object = {};
 
       // Receive JSON types
@@ -279,6 +279,7 @@ package archipelago
       public function setPlayerAP(player:Player)
       {
          // Set AP based on character's level
+         // TODO: This probably needs tweaked in the future.
          if (player.level < 10)
          {
             player.AP = player.level * 40;
@@ -303,13 +304,11 @@ package archipelago
 
       public function modifyMapData(maps:Maps):void
       {
-         // Chests ids are in format <mapNo>-<objectDataIndex>-<chestIndex>
+         // Chests ids are in format mapXXX-chestX-itemX
          var chestsForMap:Object = getChestIdsForMap(MapData.mapNo);
          for each (var chestId:String in chestsForMap)
-         {
-            // Ignore object index since it's not needed on the game side
-            //var objectDataIndex:int = parseInt(chestId.split("-")[1]);
-            var chestIndex:int = parseInt(chestId.split("-")[2]);
+         {            
+            var chestIndex:int = parseInt(chestId.split("-")[1].replace("chest", ""));
 
             var chestData:Object = null;
             for each (var entry:Object in maps.objectData)
@@ -328,34 +327,20 @@ package archipelago
                continue;
             }
 
-            var replacementItem:Object = getOrCreateItemForChestId(chestId);
+
+            var replacementItem:Object = getOrCreateItemForLocationId(chestId);
             var replacementCount:int = 1;
             if (chestReplacements[chestId].count != null)
             {
                replacementCount = int(chestReplacements[chestId].count);
             }
 
-            var itemIndex:int = -1;
-            // Find the index of the key item, skill, or equip in the data
-            for (var i:int = 0; i < chestData.data.length; i += 2)
-            {
-               var item:Object = chestData.data[i];
-               if (item is Item && Items.KEY_LIST.indexOf(item) != -1 || item is Equip || item is Spell)
-               {
-                  itemIndex = i;
-                  break;
-               }
-            }
-            
-            Main.debugLogAP.print("Setting chest data");
-            if (itemIndex == -1)
-            {
-               Main.debugLogAP.print("Invalid item index for chestId " + chestId);
-               continue;
-            }
+            // itemX is the item's position in the chest; data is laid out as [item, count, item, count, ...]
+            var itemIndex:int = parseInt(chestId.split("-")[2].replace("item", ""));
 
-            chestData.data[itemIndex] = replacementItem;
-            chestData.data[itemIndex + 1] = replacementCount;
+            Main.debugLogAP.print("Setting chest data");
+            chestData.data[itemIndex * 2] = replacementItem;
+            chestData.data[itemIndex * 2 + 1] = replacementCount;
          }
       }
 
@@ -372,8 +357,8 @@ package archipelago
          // Go through the keys of chestReplacements and add any of those
          for (var chestId:String in chestReplacements)
          {
-            // Check if starts with "mapNo-"
-            if (chestId.indexOf(mapNo + "-") == 0)
+            // Check if starts with "mapXXX-"
+            if (chestId.indexOf("map" + mapNo + "-") == 0)
             {
                chestsIds.push(chestId);
             }
@@ -382,7 +367,7 @@ package archipelago
          return chestsIds;
       }
 
-      private function getOrCreateItemForChestId(chestId:String):Object
+      private function getOrCreateItemForLocationId(chestId:String):Object
       {
          if (chestAPItems[chestId] != null)
          {

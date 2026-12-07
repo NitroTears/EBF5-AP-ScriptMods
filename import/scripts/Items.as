@@ -1059,7 +1059,7 @@ package
       });
       
       public static var headband:Item = new Item({
-         "SID":"headband",
+         "SID":"coolheadband",
          "icon":698
       });
       

@@ -807,7 +807,7 @@ package text.polish
          "description":"Tajemnicza pomarańczowa kula, która spadła z nieba. Jeśli wszystkie zostaną zebrane, coś może się stać."
       };
       
-      public static var headband:Object = {
+      public static var coolheadband:Object = {
          "name":"Fajna Opaska",
          "description":"Noś to, aby pokazać jak poważnie podchodzisz do życia."
       };

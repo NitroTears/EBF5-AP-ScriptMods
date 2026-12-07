@@ -807,7 +807,7 @@ package text.japanese
          "description":"空から降ってきたオレンジ色の玉。集めると何かが起こるかも。"
       };
       
-      public static var headband:Object = {
+      public static var coolheadband:Object = {
          "name":"クールなヘッドバンド",
          "description":"決意を示したければこれを被れ！"
       };

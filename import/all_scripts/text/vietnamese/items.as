@@ -807,7 +807,7 @@ package text.vietnamese
          "description":"Một quả cầu màu cam bí ẩn từ trên trời rơi xuống. Nếu thu thập đủ tất cả thì sẽ có biến căng?"
       };
       
-      public static var headband:Object = {
+      public static var coolheadband:Object = {
          "name":"Băng Đầu Ngầu Lòi",
          "description":"Đeo vào để thể hiện bạn sống nghiêm túc thế nào."
       };

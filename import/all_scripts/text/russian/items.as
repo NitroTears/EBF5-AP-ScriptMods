@@ -807,7 +807,7 @@ package text.russian
          "description":"Загадочный оранжевый шар, упавший с неба. Если собрать их все, наверное, что-то произойдет."
       };
       
-      public static var headband:Object = {
+      public static var coolheadband:Object = {
          "name":"Клевая Бандана",
          "description":"Такие носят, чтобы показать всем, как ты серьезно относишься к жизни."
       };
